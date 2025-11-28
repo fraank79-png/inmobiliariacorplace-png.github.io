@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inmobiliaria CORPLACE | Venta y Asesoría Infonavit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Inmobiliaria CORPLACE: Te ayudamos a vender tu casa Infonavit, recuperar lo que has invertido y recibir asesoría especializada en todo lo relacionado con Infonavit." />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body{background:#f5f6fa;color:#222;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    header{position:sticky;top:0;z-index:10;background:#ffffffee;border-bottom:1px solid #e0e0e0}
+    .nav{max-width:1100px;margin:0 auto;padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem;color:#1a2b4c}
+    .logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff7b39,#ffb347);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+    .nav-links{display:flex;gap:1.2rem;font-size:.95rem}
+    .nav-links a{padding:.2rem 0;position:relative}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:-.15rem;width:0;height:2px;background:#ff7b39;transition:width .2s}
+    .nav-links a:hover::after{width:100%}
+    .nav-cta{padding:.4rem .9rem;border-radius:999px;background:#25d366;color:#fff;font-size:.9rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;box-shadow:0 3px 10px #25d36655}
+    .hero{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem 3rem;display:grid;grid-template-columns:minmax(0,1.2fr)minmax(0,1fr);gap:2rem;align-items:center}
+    .hero-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.2rem .7rem;border-radius:999px;background:#fff1e6;color:#c25a07;font-size:.8rem;margin-bottom:.9rem}
+    .hero h1{font-size:clamp(2rem,3vw + 1rem,2.6rem);color:#111827;margin-bottom:.7rem}
+    .hero h1 span{color:#ff7b39}
+    .hero-sub{font-size:1rem;color:#4b5563;margin-bottom:1.1rem}
+    .hero-list{list-style:none;margin-bottom:1.5rem}
+    .hero-list li{display:flex;align-items:center;gap:.4rem;font-size:.95rem;color:#374151;margin-bottom:.4rem}
+    .hero-list .icon{width:20px;height:20px;border-radius:999px;background:#e0fcef;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+    .btn-primary{padding:.7rem 1.4rem;border-radius:999px;border:none;background:linear-gradient(135deg,#ff7b39,#ff9f4c);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;box-shadow:0 6px 18px #ff7b3955;font-size:.95rem;cursor:pointer}
+    .btn-secondary{padding:.6rem 1.1rem;border-radius:999px;border:1px solid #d1d5db;background:#fff;color:#374151;font-size:.9rem;cursor:pointer}
+    .hero-note{font-size:.8rem;color:#6b7280;margin-top:.6rem}
+    .hero-right{position:relative}
+    .card-hero{background:#fff;border-radius:18px;padding:1rem;box-shadow:0 10px 30px #00000010;display:flex;flex-direction:column;gap:.8rem}
+    .hero-image{border-radius:14px;overflow:hidden;height:210px;background:#111}
+    .hero-image img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-tags{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.75rem}
+    .tag{padding:.2rem .6rem;border-radius:999px;background:#f3f4f6;color:#4b5563}
+    .badge-floating{position:absolute;right:-10px;top:40px;background:#111827;color:#fff;padding:.6rem .9rem;border-radius:12px;font-size:.78rem;box-shadow:0 8px 20px #00000055;max-width:190px}
+    .badge-floating strong{color:#ffb347}
+    section{max-width:1100px;margin:0 auto;padding:0 1.5rem 3rem}
+    .section-title{font-size:1.5rem;margin-bottom:.3rem;color:#111827}
+    .section-subtitle{font-size:.95rem;color:#6b7280;margin-bottom:1.3rem}
+    .steps,.services-grid,.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+    .step-card,.service-card{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 4px 16px #00000008;border:1px solid #f3f4f6}
+    .step-number{width:28px;height:28px;border-radius:999px;background:#ffefe2;color:#c05621;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;margin-bottom:.4rem}
+    .step-card h3,.service-card h3{font-size:1rem;margin-bottom:.3rem;color:#111827}
+    .step-card p,.service-card p{font-size:.87rem;color:#4b5563}
+    .service-card ul{list-style:disc;padding-left:1.1rem;font-size:.85rem;color:#4b5563;margin-top:.4rem}
+    .benefit-item{display:flex;gap:.5rem;font-size:.9rem;color:#374151}
+    .benefit-icon{width:22px;height:22px;border-radius:999px;background:#e0f2fe;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+    .contact-box{background:#111827;color:#f9fafb;border-radius:18px;padding:1.5rem 1.3rem;display:grid;grid-template-columns:minmax(0,1.4fr)minmax(0,1fr);gap:1.3rem;align-items:center}
+    .contact-box h2{font-size:1.4rem;margin-bottom:.3rem}
+    .contact-box p{font-size:.9rem;color:#e5e7eb;margin-bottom:.8rem}
+    .phones{font-size:.95rem;margin-bottom:.6rem}
+    .phones strong{color:#fbbf77}
+    .whatsapp-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.6rem}
+    .wa-btn{padding:.55rem .9rem;border-radius:999px;background:#25d366;color:#fff;font-size:.85rem;display:inline-flex;align-items:center;gap:.35rem;box-shadow:0 4px 14px #25d36666}
+    .mini-note{font-size:.78rem;color:#9ca3af}
+    .contact-form{background:#020617;border-radius:14px;padding:1rem;border:1px solid #1f2937}
+    .contact-form label{display:block;font-size:.8rem;margin-bottom:.15rem;color:#e5e7eb}
+    .contact-form input,.contact-form textarea{width:100%;border-radius:8px;border:1px solid #4b5563;background:#020617;color:#f9fafb;padding:.45rem .6rem;font-size:.85rem;margin-bottom:.6rem}
+    .contact-form input::placeholder,.contact-form textarea::placeholder{color:#6b7280}
+    .contact-form textarea{resize:vertical;min-height:70px}
+    .contact-form button{width:100%;margin-top:.2rem;padding:.55rem 1rem;border-radius:999px;border:none;background:linear-gradient(135deg,#ff7b39,#ffb347);color:#111827;font-weight:600;font-size:.9rem;cursor:pointer}
+    footer{border-top:1px solid #e5e7eb;padding:1.3rem 1.5rem 1.6rem;font-size:.8rem;color:#6b7280;text-align:center}
+    @media(max-width:800px){
+      .hero{grid-template-columns:1fr}
+      .hero-right{order:-1}
+      .contact-box{grid-template-columns:1fr}
+      .nav-links{display:none}
+      .badge-floating{position:static;margin-top:.7rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-mark">C</div>
+        <div>Inmobiliaria CORPLACE<br><span style="font-size:.7rem;font-weight:500;color:#6b7280;">Soluciones Infonavit</span></div>
+      </div>
+      <div class="nav-links">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a href="#contacto" class="nav-cta">📲 WhatsApp</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-badge">🏠 Infonavit · Venta y asesoría</div>
+        <h1>¿Habitas tu casa y <span>todavía la debes</span> al Infonavit?</h1>
+        <p class="hero-sub">
+          No te preocupes. Te ayudamos a venderla, ponerte al día y recuperar lo que has invertido, con asesoría profesional en todo lo relacionado con Infonavit.
+        </p>
+        <ul class="hero-list">
+          <li><span class="icon">✔</span> Casas habitadas, con adeudos o en situación complicada</li>
+          <li><span class="icon">✔</span> Revisión de tu caso y de tu crédito Infonavit</li>
+          <li><span class="icon">✔</span> Acompañamiento desde el diagnóstico hasta la notaría</li>
+        </ul>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">📲 Quiero que revisen mi caso</a>
+          <a href="#como-funciona" class="btn-secondary">Ver cómo funciona el proceso</a>
+        </div>
+        <p class="hero-note">Sin costo por la primera asesoría · Atención personalizada.</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="card-hero">
+          <div class="hero-image">
+            <img src="https://images.pexels.com/photos/1029599/pexels-photo-1029599.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Casa tipo Infonavit">
+          </div>
+          <div class="card-tags">
+            <span class="tag">Casas Infonavit</span>
+            <span class="tag">Adeudos y regularización</span>
+            <span class="tag">Venta segura</span>
+          </div>
+          <p style="font-size:.82rem;color:#4b5563;">
+            Analizamos tu situación, valoramos tu propiedad y buscamos un comprador real interesado en tu tipo de inmueble.
+          </p>
+        </div>
+        <div class="badge-floating">
+          <strong>+ Asesoría integral</strong><br>Trámites, adeudos, compradores y acompañamiento legal en un solo lugar.
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <h2 class="section-title">¿Cómo te ayudamos a vender tu casa Infonavit?</h2>
+      <p class="section-subtitle">Trabajamos en pasos claros para que entiendas en todo momento qué está pasando con tu propiedad.</p>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Revisamos tu situación</h3>
+          <p>Analizamos tu crédito Infonavit, adeudos, pagos atrasados y documentos de la propiedad para entender el panorama real.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Valoramos tu casa</h3>
+          <p>Estimamos el valor de tu inmueble considerando ubicación, estado y condiciones, aunque tenga detalles o deudas.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Buscamos un comprador real</h3>
+          <p>Presentamos tu propiedad a perfiles interesados en este tipo de casas y te acompañamos hasta el cierre en notaría.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <h2 class="section-title">Servicios especializados en Infonavit</h2>
+      <p class="section-subtitle">Te orientamos en todo lo que tiene que ver con tu crédito y tu situación ante Infonavit.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Venta de casas Infonavit</h3>
+          <p>Te ayudamos a vender tu casa aunque esté habitada, con adeudos o en situación complicada.</p>
+          <ul>
+            <li>Casas con pagos atrasados</li>
+            <li>Propiedades con detalles o reparaciones pendientes</li>
+            <li>Venta rápida y segura</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <h3>Asesoría en créditos Infonavit</h3>
+          <p>Te explicamos tu estado actual con Infonavit y vemos opciones para mejorar tu situación.</p>
+          <ul>
+            <li>Revisión de saldo y adeudos</li>
+            <li>Opciones si ya no puedes pagar</li>
+            <li>Orientación clara y sencilla</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <h3>Acompañamiento en trámites</h3>
+          <p>Nos encargamos de los pasos difíciles para que tú no te enredes con el papeleo.</p>
+          <ul>
+            <li>Revisión de documentos</li>
+            <li>Coordinación con notaría</li>
+            <li>Seguimiento hasta el cierre</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <h2 class="section-title">¿Por qué trabajar con nosotros?</h2>
+      <p class="section-subtitle">Nuestro objetivo es que dejes de preocuparte por tu crédito y tengas claridad en tus finanzas.</p>
+      <div class="benefits">
+        <div class="benefit-item">
+          <div class="benefit-icon">💰</div>
+          <div>Recuperas parte de lo que ya invertiste en tu casa Infonavit.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🧾</div>
+          <div>Te ayudamos a entender paso a paso tu situación con Infonavit.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🛡️</div>
+          <div>Proceso más seguro, con acompañamiento en todo momento.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">📞</div>
+          <div>Atención personalizada por WhatsApp y llamada.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="section-title">Contáctanos</h2>
+      <p class="section-subtitle">Cuéntanos tu situación y con gusto revisamos tu caso. Estamos a tus órdenes.</p>
+      <div class="contact-box">
+        <div>
+          <h2>Hablemos de tu casa Infonavit</h2>
+          <p>Déjanos tus datos o escríbenos directamente por WhatsApp. Te ayudamos a entender tus opciones y el mejor camino para ti.</p>
+          <div class="phones">
+            <strong>Teléfono / WhatsApp:</strong><br>
+            33 1790 4964<br>
+            33 2237 1057
+          </div>
+          <div class="whatsapp-links">
+            <a class="wa-btn" href="https://wa.me/523317904964" target="_blank" rel="noopener">📲 Escribir al 33 1790 4964</a>
+            <a class="wa-btn" href="https://wa.me/523322371057" target="_blank" rel="noopener">📲 Escribir al 33 2237 1057</a>
+          </div>
+          <p class="mini-note">Horario de atención: Lunes a sábado · Respuesta sujeta a disponibilidad.</p>
+        </div>
+        <div class="contact-form">
+          <form>
+            <label for="nombre">Nombre completo</label>
+            <input id="nombre" type="text" placeholder="Escribe tu nombre">
+            <label for="tel">Teléfono / WhatsApp</label>
+            <input id="tel" type="tel" placeholder="Ej. 33 1234 5678">
+            <label for="ciudad">Ciudad</label>
+            <input id="ciudad" type="text" placeholder="Ej. Guadalajara, Jalisco">
+            <label for="mensaje">Cuéntanos tu situación</label>
+            <textarea id="mensaje" placeholder="Ej. Habito mi casa, aún la debo al Infonavit y ya no puedo seguir pagando..."></textarea>
+            <button type="button">Enviar (formulario de ejemplo)</button>
+            <p class="mini-note">*Este formulario es ilustrativo. Pide a tu desarrollador que lo conecte a tu correo o WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Inmobiliaria CORPLACE · Asesoría y venta de casas Infonavit. Todos los derechos reservados.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
